@@ -15,7 +15,7 @@ const ebooks: Ebook[] = [...Ebooks1, ...Ebooks2]
 const EbookLibrary: React.FC = () => {
   const [searchTerm, setSearchTerm] = useState<string>('');
   const [currentPage, setCurrentPage] = useState<number>(1);
-  const [hoveredIndex, setHoveredIndex] = useState<number | null>(null);
+  
   const itemsPerPage: number = 18;
 
   const formatFileSize = useCallback((bytes: number): string => {
@@ -157,8 +157,6 @@ const EbookLibrary: React.FC = () => {
                   href={ebook.link}
                   target="_blank"
                   rel="noopener noreferrer"
-                  onMouseEnter={() => setHoveredIndex(ebook.index)}
-                  onMouseLeave={() => setHoveredIndex(null)}
                   className="group relative"
                 >
                   {/* Glow Effect */}
